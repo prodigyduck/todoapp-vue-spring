@@ -1,175 +1,180 @@
 <template>
-  <v-app class="todo-app">
-    <!-- Left Sidebar -->
+  <v-app class="todo-app things-app">
+    <!-- Left Sidebar (Things3-style) -->
     <v-navigation-drawer
       permanent
       :width="260"
-      color="grey-lighten-5" flat border
-      class="sidebar"
+      class="things-sidebar d-flex flex-column overflow-y-auto"
     >
-      <div class="pa-4">
-        <h1 class="text-h5 font-weight-bold text-primary">Todo</h1>
-          <v-spacer></v-spacer>
-          <v-btn
-            color="primary"
-            variant="tonal"
-            prepend-icon="mdi-email"
-            @click="openEmailDialog"
-            class="text-none"
-            size="small"
-          >
-            Email List
+      <div class="sidebar-header pa-4">
+        <h1 class="app-title">Inbox</h1>
+        <div class="sidebar-actions">
+          <v-btn variant="text" class="email-cta" @click="sendEmailToCompany" size="small">
+            <v-icon left>mdi-email-outline</v-icon>
+            Share
           </v-btn>
+        </div>
       </div>
 
-      <v-list nav class="px-2">
+      <v-list nav class="px-2 things-sidebar-list">
         <v-list-item
           :active="activeList === 'myday'"
           @click="selectList('myday')"
-          rounded="xl"
-          class="mb-1"
+          class="sidebar-item"
         >
           <template v-slot:prepend>
-            <v-icon color="amber-darken-2">mdi-weather-sunny</v-icon>
+            <div class="sidebar-icon"><v-icon>mdi-weather-sunny</v-icon></div>
           </template>
-          <v-list-item-title>My Day</v-list-item-title>
+          <v-list-item-title>Today</v-list-item-title>
           <template v-slot:append v-if="counts.myDay">
-            <v-chip size="x-small" color="blue-lighten-5" class="sidebar-badge">{{ counts.myDay }}</v-chip>
+            <span class="badge-soft">{{ counts.myDay }}</span>
           </template>
         </v-list-item>
 
         <v-list-item
           :active="activeList === 'important'"
           @click="selectList('important')"
-          rounded="xl"
-          class="mb-1"
+          class="sidebar-item"
         >
           <template v-slot:prepend>
-            <v-icon color="amber-darken-3">mdi-star</v-icon>
+            <div class="sidebar-icon"><v-icon>mdi-star</v-icon></div>
           </template>
           <v-list-item-title>Important</v-list-item-title>
           <template v-slot:append v-if="counts.important">
-            <v-chip size="x-small" color="amber-lighten-5" class="sidebar-badge">{{ counts.important }}</v-chip>
+            <span class="badge-soft">{{ counts.important }}</span>
           </template>
         </v-list-item>
 
         <v-list-item
           :active="activeList === 'all'"
           @click="selectList('all')"
-          rounded="xl"
-          class="mb-1"
+          class="sidebar-item"
         >
           <template v-slot:prepend>
-            <v-icon color="blue-darken-2">mdi-clipboard-outline</v-icon>
+            <div class="sidebar-icon"><v-icon>mdi-clipboard-outline</v-icon></div>
           </template>
           <v-list-item-title>Tasks</v-list-item-title>
           <template v-slot:append v-if="counts.all">
-            <v-chip size="x-small" color="grey-lighten-4" class="sidebar-badge">{{ counts.all }}</v-chip>
+            <span class="badge-soft">{{ counts.all }}</span>
           </template>
         </v-list-item>
       </v-list>
+
+      <div class="pa-4 hints-sidebar" style="margin-top: auto;">
+        <div class="hints-bar">
+          <div class="d-flex align-center ga-4 flex-wrap text-caption text-grey-darken-1">
+            <span><kbd>N</kbd> New</span>
+            <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+            <span><kbd>Space</kbd> Complete</span>
+            <span><kbd>S</kbd> Star</span>
+            <span><kbd>D</kbd> Today</span>
+            <span><kbd>⌫</kbd> Delete</span>
+            <span><kbd>/</kbd> Search</span>
+            <span><kbd>Ctrl+S</kbd> Save</span>
+            <span><kbd>Esc</kbd> Unfocus</span>
+          </div>
+        </div>
+      </div>
     </v-navigation-drawer>
 
     <!-- Main Content -->
-    <v-main class="bg-white">
-      <v-container fluid class="pa-6">
-        <!-- Search & Add -->
-        <v-row class="mb-4" align="center">
-          <v-col cols="12" md="8">
-            <v-text-field
-              ref="searchInput"
-              v-model="search"
-              placeholder="Search tasks..."
-              prepend-inner-icon="mdi-magnify"
-              variant="outlined"
-              density="comfortable"
-              hide-details
-              clearable
-              class="search-input"
-              @input="onSearch"
-            />
-          </v-col>
-          <v-col cols="12" md="4">
-            <v-btn
-              color="primary"
-              height="48"
-              variant="outlined"
-              block
-              prepend-icon="mdi-plus"
-              @click="focusNew"
-              class="add-btn"
-            >
-              Add Task
-            </v-btn>
-          </v-col>
-        </v-row>
+    <v-main class="things-main">
+      <v-container fluid class="container-centered pa-6">
+        <!-- Top search (moved from page header) -->
+        <div class="search-top-wrapper d-flex justify-center mb-6">
+          <v-text-field
+            ref="searchInput"
+            v-model="search"
+            placeholder="Search tasks..."
+            prepend-inner-icon="mdi-magnify"
+            variant="outlined"
+            hide-details
+            clearable
+            class="search-floating search-top"
+            @input="onSearch"
+          />
+        </div>
 
-        <!-- New Task Input -->
+        <!-- New Task Input (floating) -->
         <v-slide-y-transition>
           <v-text-field
             v-show="true"
             ref="newInput"
             v-model="newTitle"
-            placeholder="Add a new task..."
+            placeholder="New To‑Do…"
             prepend-inner-icon="mdi-checkbox-blank-circle-outline"
-            variant="outlined"
-            density="comfortable"
             hide-details
-            class="mb-4 new-input"
+            class="mb-4 new-input floating"
             @keyup.enter="createTodo"
           />
         </v-slide-y-transition>
 
         <!-- Task List -->
-        <v-list class="py-0">
+        <v-list class="things-list py-0">
           <v-list-item
             v-for="todo in filteredTodos"
             :key="todo.id"
-            :class="['task-item', { 'focused': focusedId === todo.id, 'completed': todo.completed }]"
-            @click="openDetail(todo)"
-            rounded="xl"
-            class="mb-1"
+            :class="['task-row', { 'focused': focusedId === todo.id, 'completed': todo.completed }]"
+            @click="focusedId = todo.id; openDetail(todo)"
           >
             <template v-slot:prepend>
               <v-btn
-                :icon="todo.completed ? 'mdi-checkbox-marked-circle' : 'mdi-checkbox-blank-circle-outline'"
-                :color="todo.completed ? 'success' : 'grey'"
+                icon
+                class="circle-checkbox"
+                :class="{ 'completed': todo.completed }"
                 variant="text"
                 size="small"
                 @click.stop="toggleCompleted(todo)"
-              />
+              >
+                <v-icon v-if="todo.completed">mdi-check</v-icon>
+                <v-icon v-else>mdi-checkbox-blank-circle-outline</v-icon>
+              </v-btn>
             </template>
 
-            <v-list-item-title :class="{ 'text-decoration-line-through text-grey': todo.completed }">
+            <v-list-item-title class="task-title" :class="{ 'task-completed': todo.completed }">
               {{ todo.title }}
             </v-list-item-title>
 
             <template v-slot:append>
-              <v-btn
-                icon="mdi-weather-sunny"
-                :color="todo.myDay ? 'blue' : 'grey-lighten-2'"
-                variant="text"
-                size="small"
-                class="mr-1"
-                @click.stop="toggleMyDay(todo)"
-              />
-              <v-btn
-                icon="mdi-star"
-                :color="todo.important ? 'amber-darken-2' : 'grey-lighten-2'"
-                variant="text"
-                size="small"
-                @click.stop="toggleImportant(todo)"
-              />
+              <div class="task-actions d-flex align-center">
+                <v-btn
+                  icon
+                  variant="text"
+                  size="small"
+                  class="mr-1"
+                  @click.stop="toggleMyDay(todo)"
+                >
+                  <v-icon :color="todo.myDay ? '#C26A45' : '#94a3b8'">mdi-weather-sunny</v-icon>
+                </v-btn>
+                <v-btn
+                  icon
+                  variant="text"
+                  size="small"
+                  @click.stop="toggleImportant(todo)"
+                >
+                  <v-icon :color="todo.important ? '#C26A45' : '#94a3b8'">mdi-star</v-icon>
+                </v-btn>
+              </div>
             </template>
           </v-list-item>
         </v-list>
 
-        <!-- Completed Section -->
+        <!-- Completed Section (unchanged semantics, restyled)
+             kept the same DOM structure to avoid changing logic -->
         <v-expansion-panels class="mt-4 elevation-0" flat variant="accordion" v-if="completedTodos.length > 0">
           <v-expansion-panel elevation="0" class="border rounded-xl">
             <v-expansion-panel-title>
               <v-icon class="mr-2">mdi-check-circle</v-icon>
               Completed ({{ completedTodos.length }})
+              <v-spacer></v-spacer>
+              <v-btn
+                icon="mdi-delete-sweep"
+                color="error"
+                variant="text"
+                size="small"
+                class="mr-2"
+                @click.stop="deleteAllCompleted"
+              />
             </v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-list>
@@ -192,21 +197,23 @@
                   </v-list-item-title>
                   <template v-slot:append>
                     <v-btn
-                      icon="mdi-weather-sunny"
-                      :color="t.myDay ? 'blue' : 'grey-lighten-2'"
+                      icon
                       variant="text"
                       size="small"
                       class="mr-1"
                       @click.stop="toggleMyDay(t)"
-                    />
+                    >
+                      <v-icon :color="t.myDay ? '#C26A45' : '#94a3b8'">mdi-weather-sunny</v-icon>
+                    </v-btn>
                     <v-btn
-                      icon="mdi-star"
-                      :color="t.important ? 'amber-darken-2' : 'grey-lighten-2'"
+                      icon
                       variant="text"
                       size="small"
                       class="mr-1"
                       @click.stop="toggleImportant(t)"
-                    />
+                    >
+                      <v-icon :color="t.important ? '#C26A45' : '#94a3b8'">mdi-star</v-icon>
+                    </v-btn>
                     <v-btn
                       icon="mdi-delete"
                       color="error"
@@ -223,15 +230,16 @@
       </v-container>
     </v-main>
 
-    <!-- Detail Panel -->
+    <!-- Detail Panel (unchanged structure; restyled by CSS tokens) -->
     <v-navigation-drawer
+      v-if="detailOpen"
       location="right"
-      :model-value="detailOpen"
+      v-model="detailOpen"
       temporary
       :width="380"
       class="detail-panel"
     >
-      <v-card flat class="border" rounded="xl">
+      <v-card flat class="border" rounded="xl" @keydown="handleDetailKeydown">
         <v-card-title class="d-flex align-center pa-4">
           <v-text-field
             v-model="detail.title"
@@ -260,7 +268,7 @@
               prepend-icon="mdi-weather-sunny"
               @click="toggleDetailMyDay"
             >
-              {{ detail.myDay ? 'My Day' : 'Add to My Day' }}
+              {{ detail.myDay ? 'Today' : 'Add to Today' }}
             </v-btn>
           </div>
 
@@ -270,6 +278,7 @@
             variant="outlined"
             rows="6"
             hide-details
+            @keydown="handleDetailKeydown"
           />
         </v-card-text>
 
@@ -293,19 +302,6 @@
         </v-card-actions>
       </v-card>
     </v-navigation-drawer>
-
-    <!-- Hints Bar -->
-    <v-footer app class="hints-bar" height="40">
-      <div class="d-flex align-center ga-4 text-caption text-grey-darken-1">
-        <span><kbd>N</kbd> New</span>
-        <span><kbd>E</kbd> Complete</span>
-        <span><kbd>S</kbd> Star</span>
-        <span><kbd>D</kbd> My Day</span>
-        <span><kbd>⌫</kbd> Delete</span>
-        <span><kbd>/</kbd> Search</span>
-        <span><kbd>Esc</kbd> Unfocus</span>
-      </div>
-    </v-footer>
 
     <!-- Email Dialog -->
     <v-dialog v-model="emailDialog" max-width="480">
@@ -383,6 +379,27 @@ function openEmailDialog() {
   emailDialog.value = true
 }
 
+async function sendEmailToCompany() {
+  await sendEmailDirectly('guts.lee@samsung.com')
+}
+
+async function sendEmailDirectly(email) {
+  sending.value = true
+  try {
+    await todoService.sendEmail(email)
+    snackbar.message = '메일이 성공적으로 전송되었습니다.'
+    snackbar.color = 'success'
+    snackbar.show = true
+  } catch (err) {
+    console.error('sendEmailDirectly', err)
+    snackbar.message = err?.response?.data?.message || '메일 전송에 실패했습니다.'
+    snackbar.color = 'error'
+    snackbar.show = true
+  } finally {
+    sending.value = false
+  }
+}
+
 function closeEmailDialog() {
   emailDialog.value = false
 }
@@ -435,7 +452,7 @@ function loadCounts() {
   counts.myDay = todos.value.filter(t => t.myDay).length
 }
 
-async function loadTodos() {
+async function loadTodos(preserveFocus = false) {
   try {
     let res
     if (activeList.value === 'myday') res = await todoService.getMyDay()
@@ -443,6 +460,16 @@ async function loadTodos() {
     else res = await todoService.getTodos()
     todos.value = res || []
     loadCounts()
+
+    // Only set focus if not preserving current focus
+    if (!preserveFocus) {
+      const uncompleted = todos.value.filter(t => !t.completed)
+      if (uncompleted.length > 0) {
+        focusedId.value = uncompleted[0].id
+      } else {
+        focusedId.value = null
+      }
+    }
   } catch (e) {
     console.error('loadTodos', e)
   }
@@ -477,32 +504,65 @@ async function createTodo() {
 }
 
 async function toggleCompleted(todo) {
+  // 낙관적 업데이트
+  todo.completed = !todo.completed
+  loadCounts()
+  
   try {
     await todoService.toggleCompleted(todo.id)
-    await loadTodos()
-  } catch (e) { console.error(e) }
+  } catch (e) {
+    // 실패 시 롤백
+    todo.completed = !todo.completed
+    loadCounts()
+    console.error(e)
+  }
 }
 
 async function toggleImportant(todo) {
+  // 낙관적 업데이트
+  todo.important = !todo.important
+  loadCounts()
+  
   try {
     await todoService.toggleImportant(todo.id)
-    await loadTodos()
-  } catch (e) { console.error(e) }
+  } catch (e) {
+    // 실패 시 롤백
+    todo.important = !todo.important
+    loadCounts()
+    console.error('toggleImportant error:', e)
+  }
 }
 
 async function toggleMyDay(todo) {
+  // 낙관적 업데이트
+  todo.myDay = !todo.myDay
+  loadCounts()
+  
   try {
     await todoService.toggleMyDay(todo.id)
-    await loadTodos()
-  } catch (e) { console.error(e) }
+  } catch (e) {
+    // 실패 시 롤백
+    todo.myDay = !todo.myDay
+    loadCounts()
+    console.error('toggleMyDay error:', e)
+  }
 }
 
 async function deleteTodo(id) {
   try {
     await todoService.delete(id)
     if (detail.id === id) closeDetail()
-    await loadTodos()
+    await loadTodos(true)
   } catch (e) { console.error(e) }
+}
+
+async function deleteAllCompleted() {
+  try {
+    await todoService.deleteAllCompleted()
+    await loadTodos()
+  } catch (e) {
+    console.error('deleteAllCompleted error:', e)
+  }
 }
 
 
@@ -517,7 +577,6 @@ function openDetail(todo) {
 
 function closeDetail() {
   detailOpen.value = false
-  detail.id = null
 }
 
 async function saveDetail() {
@@ -527,7 +586,16 @@ async function saveDetail() {
     await todoService.update(detail.id, payload)
     await loadTodos()
     closeDetail()
-  } catch (e) { console.error(e) }
+  } catch (e) {
+    console.error('saveDetail error:', e)
+  }
+}
+
+async function handleDetailKeydown(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault()
+    await saveDetail()
+  }
 }
 
 async function deleteDetail() {
@@ -570,57 +638,114 @@ function handleGlobalKey(e) {
   if (isInput) return
   const key = e.key.toLowerCase()
 
+  // N: Focus new task input
   if (key === 'n' && !e.ctrlKey && !e.metaKey) {
     e.preventDefault()
-    newInput.value && newInput.value.focus()
-    return
-  }
-  if (key === 'e') {
-    e.preventDefault()
-    if (focusedId.value) {
-      const t = todos.value.find(x => x.id === focusedId.value)
-      t && toggleCompleted(t)
+    if (newInput.value) {
+      newInput.value.focus()
+      focusedId.value = null
     }
     return
   }
+
+  // Space/E: Toggle complete
+  if (key === ' ' || key === 'e') {
+    e.preventDefault()
+    if (focusedId.value) {
+      const t = todos.value.find(x => x.id === focusedId.value)
+      if (t) toggleCompleted(t)
+    }
+    return
+  }
+
+  // S: Toggle star (important)
   if (key === 's') {
     e.preventDefault()
+
+    // If no focus, select first visible (filtered) task
+    if (!focusedId.value) {
+      const firstTodo = filteredTodos.value[0]
+      if (firstTodo) focusedId.value = firstTodo.id
+    }
+
     if (focusedId.value) {
       const t = todos.value.find(x => x.id === focusedId.value)
-      t && toggleImportant(t)
+      if (t) toggleImportant(t)
     }
     return
   }
+
+  // D: Toggle My Day
   if (key === 'd') {
     e.preventDefault()
+
+    // If no focus, select first visible (filtered) task
+    if (!focusedId.value) {
+      const firstTodo = filteredTodos.value[0]
+      if (firstTodo) focusedId.value = firstTodo.id
+    }
+
     if (focusedId.value) {
       const t = todos.value.find(x => x.id === focusedId.value)
-      t && todoService.toggleMyDay(t.id).then(loadTodos).catch(console.error)
+      if (t) toggleMyDay(t)
     }
     return
   }
-  if (key === 'backspace') {
+
+  // Backspace: Delete task
+  if (key === 'backspace' || key === 'delete') {
     e.preventDefault()
     if (focusedId.value) {
       const t = todos.value.find(x => x.id === focusedId.value)
-      t && todoService.delete(t.id).then(loadTodos).catch(console.error)
+      if (t) deleteTodo(t.id)
     }
     return
   }
+
+  // Slash: Focus search
   if (key === '/') {
     e.preventDefault()
-    searchInput.value && searchInput.value.focus()
+    if (searchInput.value) {
+      searchInput.value.focus()
+      focusedId.value = null
+    }
     return
   }
+
+  // Enter: Open detail panel
   if (key === 'enter') {
+    e.preventDefault()
     if (focusedId.value) {
       const t = todos.value.find(x => x.id === focusedId.value)
-      t && openDetail(t)
+      if (t) openDetail(t)
     }
+    return
+  }
+
+  // Arrow keys: Navigate tasks
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault()
+    const currentTodos = filteredTodos.value
+    if (currentTodos.length === 0) return
+
+    const currentIndex = currentTodos.findIndex(t => t.id === focusedId.value)
+    let nextIndex
+
+    if (e.key === 'ArrowDown') {
+      // Move down: if no focus, select first; otherwise move to next
+      nextIndex = currentIndex === -1 ? 0 : Math.min(currentIndex + 1, currentTodos.length - 1)
+    } else {
+      // Move up: if no focus, select first; otherwise move to previous (but not below 0)
+      nextIndex = currentIndex === -1 ? 0 : Math.max(currentIndex - 1, 0)
+    }
+
+    focusedId.value = currentTodos[nextIndex].id
+    return
   }
 }
 
 onMounted(() => {
+  detailOpen.value = false
   loadTodos()
   window.addEventListener('keydown', handleGlobalKey)
 })
@@ -631,108 +756,56 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.todo-app {
-  min-height: 100vh;
-}
+/* Layout */
+.todo-app { min-height: 100vh; }
 
-.sidebar {
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
-}
+.things-sidebar { border-right: 1px solid var(--divider); background: transparent; }
+.sidebar-header { display:flex; align-items:center; justify-content:space-between; }
+.app-title { font-family: var(--font-display); font-size: 20px; color: var(--text-primary); margin: 0; }
 
-.add-btn {
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  text-transform: none;
-  border-radius: 16px;
-  color: #1976D2;
-  transition: all 0.2s ease;
-}
+.things-sidebar-list { padding-top: 8px; }
+.sidebar-item { padding: 10px 12px; border-radius: 12px; transition: background var(--transition-short) ease, transform var(--transition-short) ease; }
+.sidebar-item:hover { background: var(--surface-variant); transform: translateY(-1px); }
+.sidebar-item.v-list-item--active { background: var(--accent-08) !important; }
+.sidebar-icon { width: 36px; height: 36px; display:flex; align-items:center; justify-content:center; border-radius: 10px; color: var(--accent-700); }
 
-.add-btn:hover {
-  background-color: rgba(25, 118, 210, 0.08);
-  color: #115293;
-}
+.badge-soft { background: rgba(0,0,0,0.04); color: var(--text-muted); padding: 6px 10px; border-radius: 999px; font-weight:600; font-size:13px; }
 
-.task-item {
-  transition: all 0.2s ease;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  border-radius: 16px;
-  margin-bottom: 8px;
-}
+.things-main { padding-top: var(--space-4); }
+.page-header .page-title { font-family: var(--font-display); font-size: 28px; margin: 0; }
+.page-subtitle { color: var(--text-muted); font-size: 13px; margin-top: 6px; }
 
-.task-item:hover {
-  background-color: rgba(0, 0, 0, 0.02);
-  border-color: rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
-}
+/* Search & New Todo */
+.search-floating .v-field { border-radius: 12px; padding: 6px; min-width: 220px; background: var(--surface); }
+.new-todo-cta { color: var(--accent); font-weight:600; }
+.new-input.floating .v-field { border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow-subtle); border: 1px solid var(--border); }
 
-.task-item.focused {
-  background-color: rgba(25, 118, 210, 0.04);
-  border-color: rgba(25, 118, 210, 0.3);
-  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.08);
-}
+/* Task rows */
+.things-list { max-width: 880px; }
+.task-row { display:flex; align-items:center; padding: 12px 14px; border-bottom: 1px solid var(--divider); transition: background var(--transition-medium) ease, transform var(--transition-short) ease; }
+.task-row:hover { background: var(--surface-variant); transform: translateY(-2px); }
+.task-row.focused { background: linear-gradient(90deg, var(--accent-08), transparent); box-shadow: var(--shadow-subtle); border-left: 4px solid var(--accent); }
 
-.detail-panel {
-  border-left: 1px solid rgba(0, 0, 0, 0.05); box-shadow: none;
-}
+.circle-checkbox { width:40px; height:40px; border-radius: 999px; display:flex; align-items:center; justify-content:center; border: 1px solid var(--border); transition: background var(--transition-short) ease, border-color var(--transition-short) ease; }
+.circle-checkbox:hover { background: var(--accent-08); border-color: var(--accent-08); }
+.circle-checkbox.completed { background: var(--accent); color: white; border-color: transparent; }
 
-.hints-bar {
-  background: #fff;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  padding: 8px 20px;
-}
+.task-title { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+.task-title.task-completed { text-decoration: line-through; opacity: 0.6; color: var(--text-muted); }
 
-.hints-bar kbd {
-  display: inline-block;
-  padding: 3px 8px;
-  font-size: 11px;
-  font-weight: 500;
-  font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, monospace;
-  line-height: 1.2;
-  color: #fff;
-  background: linear-gradient(180deg, #6b7280 0%, #4b5563 100%);
-  border-radius: 4px;
-  margin-right: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-}
+.task-actions .v-btn { color: var(--text-muted); }
 
-.v-list-item--active {
-  background-color: rgba(25, 90, 189, 0.08) !important;
-}
+.detail-panel { border-left: 1px solid var(--divider); }
 
-:deep(.v-btn--size-large) {
-  font-size: 15px;
-}
+/* Kbd */
+.hints-bar kbd { background: transparent; border: 1px solid rgba(0,0,0,0.04); padding: 3px 6px; border-radius: 6px; font-size:12px; color:var(--text-muted); }
 
-:deep(.v-text-field .v-field__outline) {
-  --v-field-border-opacity: 0.2;
-}
+/* Focus & motion improvements */
+.v-text-field .v-field { transition: box-shadow var(--transition-medium) ease, border-color var(--transition-short) ease; }
+.v-text-field.v-text-field--focused .v-field { box-shadow: var(--shadow-focus); border-color: var(--accent-08); }
 
-:deep(.v-text-field:hover .v-field__outline) {
-  --v-field-border-opacity: 0.4;
-}
-
-/* Input elevation styles */
-.search-input,
-.new-input {
-  transition: all 0.2s ease;
-}
-
-:deep(.search-input.v-text-field--focused .v-field),
-:deep(.new-input.v-text-field--focused .v-field) {
-  box-shadow: 0 4px 12px rgba(25, 90, 189, 0.15);
-  border-radius: 16px;
-}
-
-:deep(.search-input:hover .v-field),
-:deep(.new-input:hover .v-field) {
-  box-shadow: 0 2px 6px rgba(25, 90, 189, 0.08);
-}
-
-/* Sidebar badge improvements */
-.sidebar-badge {
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+@media (max-width: 768px) {
+  .things-sidebar { display:none; }
+  .container-centered { padding: 16px; }
 }
 </style>

@@ -8,22 +8,24 @@ import '@mdi/font/css/materialdesignicons.css'
 import App from './App.vue'
 import router from './router'
 
-// Microsoft To Do-inspired Theme
-const msToDoTheme = {
+// Things3-inspired Theme (warm, minimal)
+const thingsTheme = {
   dark: false,
   colors: {
-    background: '#FFFFFF',
+    background: '#FBF8F6',
     surface: '#FFFFFF',
-    primary: '#195ABD',
-    'primary-darken-1': '#0F4A9C',
-    secondary: '#605E5C',
-    'secondary-lighten-1': '#8A8886',
+    primary: '#C26A45', // terracotta accent
+    'primary-darken-1': '#9F4F34',
+    secondary: '#71665E',
+    'secondary-lighten-1': '#A9988F',
     error: '#D13438',
-    info: '#0078D4',
-    success: '#107C10',
-    warning: '#FFB900',
-    'surface-variant': '#F4F4F4',
-    'on-surface-variant': '#242424',
+    info: '#C26A45',
+    success: '#2A7F62',
+    warning: '#E3A13A',
+    'surface-variant': '#FCF9F6',
+    'on-surface-variant': '#2E2A26',
+    '--accent-08': 'rgba(194,106,69,0.08)',
+    '--accent-16': 'rgba(194,106,69,0.16)'
   },
 }
 
@@ -38,19 +40,30 @@ const vuetify = createVuetify({
     },
   },
   theme: {
-    defaultTheme: 'msToDoTheme',
+    defaultTheme: 'thingsTheme',
     themes: {
-      msToDoTheme,
+      thingsTheme,
     }
   },
   defaults: {
     VBtn: {
-      variant: 'text',
+      variant: 'tonal',
       density: 'comfortable',
+      rounded: 'pill',
+      elevation: 0,
     },
     VList: {
-      density: 'compact',
+      density: 'comfortable',
     },
+    VCard: {
+      flat: false,
+      rounded: 'lg',
+      elevation: 1,
+    },
+    VTextField: {
+      variant: 'outlined',
+      density: 'comfortable'
+    }
   },
 })
 

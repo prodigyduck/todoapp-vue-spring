@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class TodoRequest {
     private String title;
-    private String description;
+    private String notes;
     private Boolean important;
     private Boolean myDay;
     private String listName;

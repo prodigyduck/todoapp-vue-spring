@@ -56,5 +56,14 @@ export const todoService = {
 
   async delete(id) {
     await api.delete(`/todos/${id}`)
+  },
+
+  async deleteAllCompleted() {
+    await api.delete('/todos/completed')
+  },
+
+  async sendEmail(email) {
+    // Backend expects a POST to /api/todos/email?email=...
+    return api.post('/todos/email', null, { params: { email } })
   }
 }

@@ -15,4 +15,6 @@ public interface TodoRepository extends JpaRepository<Todo, Long> {
 
     List<Todo> findByListName(String listName);
 
+    void deleteByCompletedTrue();
+
 }

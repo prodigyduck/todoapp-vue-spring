@@ -19,7 +19,7 @@ public class Todo {
     @Column(nullable = false)
     private String title;
 
-    private String description;
+    private String notes;
 
     @Column(nullable = false)
     private Boolean completed = false;

@@ -16,6 +16,7 @@ import java.util.List;
 public class TodoController {
 
     private final TodoService todoService;
+    private final com.example.todoapp.service.EmailService emailService;
 
     @GetMapping
     public ResponseEntity<List<TodoResponse>> getAllTodos() {
@@ -75,6 +76,19 @@ public class TodoController {
     public ResponseEntity<Void> deleteTodo(@PathVariable Long id) {
         todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/completed")
+    public ResponseEntity<Void> deleteAllCompleted() {
+        todoService.deleteAllCompleted();
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/email")
+    public ResponseEntity<Void> sendTodoListEmail(@RequestParam("email") String email) {
+        List<TodoResponse> todos = todoService.getAllTodos();
+        emailService.sendTodoList(email, todos);
+        return ResponseEntity.ok().build();
     }
 
 }

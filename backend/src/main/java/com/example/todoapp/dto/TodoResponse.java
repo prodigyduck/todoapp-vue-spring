@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 public class TodoResponse {
     private Long id;
     private String title;
-    private String description;
+    private String notes;
     private Boolean completed;
     private Boolean important;
     private Boolean myDay;

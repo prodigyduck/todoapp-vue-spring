@@ -1,5 +1,5 @@
 <template>
-  <v-app theme="msToDoTheme">
+  <v-app theme="thingsTheme">
     <router-view />
   </v-app>
 </template>
@@ -8,180 +8,95 @@
 </script>
 
 <style>
-.v-application {
-  background: var(--bg-base);
-  min-height: 100vh;
-  color: var(--text-primary);
-}
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sora:wght@300;400;600;700&display=swap');
 
 :root {
-  /* Design tokens (enhanced, centralized) */
-  /* Single accent color (blue) */
-  --ms-primary: #3b82f6; /* accent */
-  --ms-primary-dark: #2563eb;
-  --ms-primary-08: rgba(59, 130, 246, 0.08);
-  --ms-primary-12: rgba(59, 130, 246, 0.12);
-  --ms-primary-15: rgba(59, 130, 246, 0.15);
+  /* Things3-inspired design tokens */
+  --font-display: 'Merriweather', serif;
+  --font-body: 'Sora', system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
 
-  /* Surface / backgrounds */
-  --bg-base: #FFFFFF; /* main app background */
-  --bg-variant: #F8FAFC; /* sidebar / subtle panels (slate-50) */
-  --panel-bg: #FFFFFF; /* cards and drawers */
-  --ms-surface: var(--bg-base);
-  --ms-surface-variant: var(--bg-variant);
+  /* Color (warm, natural) */
+  --bg-base: #FBF8F6;            /* warm ivory */
+  --surface: #FFFFFF;            /* white surfaces */
+  --surface-variant: #FCF9F6;    /* slightly warm */
+  --text-primary: #2E2A26;      /* near-black, warm */
+  --text-muted: #71665E;        /* warm gray */
 
-  --ms-border: #e2e8f0; /* slate-200 */
-  --ms-neutral-900: #334155; /* slate-700 */
-  --ms-neutral-700: #94a3b8; /* slate-400 (faded text) */
+  --accent: #C26A45;            /* terracotta accent */
+  --accent-700: #9F4F34;
+  --accent-16: rgba(194,106,69,0.16);
+  --accent-08: rgba(194,106,69,0.08);
 
-  --text-primary: var(--ms-neutral-900);
-  --text-muted: var(--ms-neutral-700);
+  --border: rgba(80,70,64,0.08);
+  --divider: rgba(80,70,64,0.06);
 
-  --ms-font-family: 'Segoe UI Variable', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
-
-  /* Typography scale */
-  --body1-font-size: 14px;
-  --body1-strong-weight: 600;
-  --h1-size: 26px;
-  --h2-size: 18px;
-  --h3-size: 15px;
-
-  /* Spacing (8px baseline) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --spacing-48: 48px;
-
-  --sidebar-width: 250px;
-  --detail-width: 380px;
+  /* Spacing (generous) */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
 
   /* Radii & shadows */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-
-  /* Flatter UI: remove heavy shadows */
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-focus: 0 4px 12px rgba(59,130,246,0.08);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-subtle: 0 8px 20px rgba(36,30,26,0.06);
+  --shadow-focus: 0 10px 30px rgba(194,106,69,0.08);
 
   /* Motion */
-  --transition-fast: 150ms;
-  --transition-medium: 220ms;
+  --transition-short: 220ms;
+  --transition-medium: 280ms;
 
-  --hover-bg: #f1f5f9; /* very light slate for hover */
+  --sidebar-width: 260px;
+  --detail-width: 380px;
 }
 
-* {
-  font-family: var(--ms-font-family);
-  box-sizing: border-box;
-}
-
+/* Global base */
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
 body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: var(--text-primary);
-  font-size: var(--body1-font-size);
-  line-height: 1.5;
-  margin: 0;
-}
-</style>
-
-<style>
-/* Global overrides for flatter, more rounded modern UI */
-.v-card {
-  box-shadow: none !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
-  border-radius: 16px !important;
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-.v-btn {
-  border-radius: 12px !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-}
+/* Headings */
+h1, .heading { font-family: var(--font-display); font-weight: 700; margin: 0; }
 
-.v-text-field .v-field {
-  border-radius: 12px !important;
-  box-shadow: none !important;
-}
+/* Centered content helper */
+.container-centered { max-width: 880px; margin: 0 auto; padding: var(--space-4); }
 
-.v-list-item {
-  border-radius: 12px !important;
-}
-</style>
+/* Vuetify visual alignment with Things3 */
+.v-application { background: var(--bg-base) !important; color: var(--text-primary) !important; }
 
-<style>
-/* Remove expansion panel shadows */
-.v-expansion-panel {
-  box-shadow: none !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
-  border-radius: 16px !important;
-  background-color: transparent !important;
-}
-.v-expansion-panel::before {
-  box-shadow: none !important;
-}
-.v-expansion-panel-title {
-  border-radius: 16px !important;
-}
+.v-card, .v-sheet { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-md) !important; box-shadow: var(--shadow-subtle) !important; }
 
-/* Make inputs and buttons same height if side by side */
-.add-btn {
-  height: 48px !important;
-}
-.search-input .v-field {
-  min-height: 48px !important;
-}
-</style>
+/* Buttons: soft, pill-like */
+.v-btn { border-radius: 999px !important; transition: all var(--transition-short) cubic-bezier(.2,.8,.2,1) !important; text-transform: none !important; font-weight: 600 !important; }
+.v-btn.theme--light.primary { background: var(--accent) !important; color: #fff !important; }
+.v-btn--variant-text { color: var(--accent) !important; }
 
-<style>
-/* Fix Add a new task box size */
-.new-input .v-field {
-  min-height: 56px !important;
-  display: flex;
-  align-items: center;
-}
-.task-item {
-  min-height: 56px !important;
-}
-</style>
+/* Inputs: floating surfaces */
+.v-text-field .v-field { background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.6)) !important; border-radius: var(--radius-lg) !important; border: 1px solid transparent !important; transition: box-shadow var(--transition-medium) ease, border-color var(--transition-short) ease !important; }
+.v-text-field .v-field__input { padding: 14px 16px !important; }
+.v-text-field:hover .v-field, .v-text-field.v-text-field--focused .v-field { box-shadow: var(--shadow-focus) !important; border-color: var(--accent-08) !important; }
 
-<style>
-/* More explicit fix for input heights */
-.search-input .v-field__input {
-  min-height: 48px !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  align-items: center;
-}
-.new-input .v-field__input {
-  min-height: 56px !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  align-items: center;
-}
-</style>
+/* Subtle thin dividers */
+.divider-thin { height: 1px; background: linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02)); margin: var(--space-2) 0; }
 
-<style>
-/* Aggressively remove expansion panel shadows and backgrounds */
-.v-expansion-panels {
-  border-radius: 16px !important;
-  box-shadow: none !important;
-}
-.v-expansion-panel {
-  box-shadow: none !important;
-  background-color: transparent !important;
-}
-.v-expansion-panel::after,
-.v-expansion-panel::before {
-  display: none !important;
-  box-shadow: none !important;
-}
-.v-expansion-panel-title--active {
-  background-color: rgba(0,0,0,0.02) !important;
-}
+/* Badge */
+.badge-soft { background: rgba(0,0,0,0.04); color: var(--text-muted); padding: 4px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+
+/* Focus ring */
+.focus-ring { outline: 3px solid rgba(194,106,69,0.12); outline-offset: 4px; border-radius: 12px; }
+
+/* Kbd */
+kbd { background: rgba(0,0,0,0.06); border-radius: 6px; padding: 4px 7px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; color: var(--text-muted); }
 </style>

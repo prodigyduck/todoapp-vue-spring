@@ -18,6 +18,9 @@ frontend/.DS_Store
 # Logs
 *.log
 
+# Local run artifacts (start.sh / stop.sh)
+.run/
+
 # OS
 .DS_Store
 Thumbs.db

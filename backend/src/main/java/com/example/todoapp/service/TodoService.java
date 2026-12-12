@@ -6,6 +6,7 @@ import com.example.todoapp.entity.Todo;
 import com.example.todoapp.repository.TodoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -47,7 +48,7 @@ public class TodoService {
     public TodoResponse createTodo(TodoRequest request) {
         Todo todo = new Todo();
         todo.setTitle(request.getTitle());
-        todo.setDescription(request.getDescription());
+        todo.setNotes(request.getNotes());
         todo.setCompleted(false);
         todo.setImportant(request.getImportant() != null ? request.getImportant() : false);
         todo.setMyDay(request.getMyDay() != null ? request.getMyDay() : false);
@@ -62,7 +63,7 @@ public class TodoService {
                 .orElseThrow(() -> new RuntimeException("Todo not found"));
 
         todo.setTitle(request.getTitle());
-        todo.setDescription(request.getDescription());
+        todo.setNotes(request.getNotes());
         if (request.getImportant() != null) {
             todo.setImportant(request.getImportant());
         }
@@ -111,11 +112,16 @@ public class TodoService {
         todoRepository.delete(todo);
     }
 
+    @Transactional
+    public void deleteAllCompleted() {
+        todoRepository.deleteByCompletedTrue();
+    }
+
     private TodoResponse convertToResponse(Todo todo) {
         return new TodoResponse(
                 todo.getId(),
                 todo.getTitle(),
-                todo.getDescription(),
+                todo.getNotes(),
                 todo.getCompleted(),
                 todo.getImportant(),
                 todo.getMyDay(),

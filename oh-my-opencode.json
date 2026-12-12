@@ -1,9 +1,15 @@
 {
+  "model_fallback": false,
+  "fallback_models": [],
   "agents": {
     "sisyphus": {
       "model": "anthropic/claude-4.5",
       "display_name": "Claude 4.5 (Sisyphus)",
       "notes": "Sisyphus category configured to use Claude 4.5. Ensure provider credentials are available in host execution environment."
+    },
+    "prometheus": {
+      "model": "zai/glm-4.7",
+      "display_name": "GLM 4.7 (Prometheus)"
     }
   },
   "providers": {
@@ -23,5 +29,5 @@
     }
   },
   "updated_by": "Hephaestus",
-  "updated_at": "2026-03-15T23:10:00+09:00"
+  "updated_at": "2026-03-22T01:30:00+09:00"
 }
